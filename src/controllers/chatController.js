@@ -1,15 +1,9 @@
-/**
- * Chat Controller
- * Manages HTTP requests and business logic for Chatbot API endpoints
- */
+
 
 const geminiService = require('../services/geminiService');
 const logisticsService = require('../services/logisticsService');
 
-/**
- * Handle incoming user chat messages
- * POST /api/chat
- */
+
 async function handleChat(req, res) {
   try {
     const { message, history } = req.body;
@@ -41,10 +35,7 @@ async function handleChat(req, res) {
   }
 }
 
-/**
- * Direct Tracking Lookup
- * GET /api/track/:id
- */
+
 function trackOrder(req, res) {
   try {
     const { id } = req.params;
@@ -70,10 +61,7 @@ function trackOrder(req, res) {
   }
 }
 
-/**
- * Get all orders for the demo panel
- * GET /api/orders
- */
+
 function getSampleOrders(req, res) {
   try {
     const orders = logisticsService.getAllOrders();
@@ -89,10 +77,7 @@ function getSampleOrders(req, res) {
   }
 }
 
-/**
- * Create a new order
- * POST /api/orders
- */
+
 function createOrder(req, res) {
   try {
     const { item, carrier, destination, status, eta, driverName, driverPhone, vehicle, specialInstructions } = req.body;
@@ -130,10 +115,7 @@ function createOrder(req, res) {
   }
 }
 
-/**
- * Reschedule Delivery Slot
- * POST /api/reschedule
- */
+
 function rescheduleOrder(req, res) {
   try {
     const { trackingId, newDate, newSlot } = req.body;
@@ -162,10 +144,7 @@ function rescheduleOrder(req, res) {
   }
 }
 
-/**
- * Calculate Shipping Rates
- * POST /api/rates
- */
+
 function calculateRates(req, res) {
   try {
     const { weightKg, deliverySpeed, originPin, destPin } = req.body;

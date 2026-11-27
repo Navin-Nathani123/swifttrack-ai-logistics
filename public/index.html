@@ -11,7 +11,7 @@
 </head>
 <body>
   <div class="app-layout">
-    <!-- Left Navigation / Brand Bar -->
+
     <aside class="sidebar">
       <div class="brand">
         <div class="brand-icon">
@@ -27,14 +27,14 @@
         </div>
       </div>
 
-      <!-- Quick Active Shipments Panel -->
+      
       <div class="sidebar-section">
         <div class="section-header">
           <h3>Active Shipments</h3>
           <span class="badge" id="ordersCount">5 Orders</span>
         </div>
         
-        <!-- Add New Order Primary Button -->
+        
         <button class="add-order-btn" id="openAddOrderBtn">
           <span class="add-icon">+</span>
           <span>Add / Book New Shipment</span>
@@ -42,11 +42,11 @@
 
         <p class="section-desc">Click any shipment below to chat with Priya:</p>
         <div class="orders-list" id="ordersList">
-          <!-- Populated dynamically via app.js -->
+          
         </div>
       </div>
 
-      <!-- Quick Utility Tools -->
+    
       <div class="sidebar-section">
         <div class="section-header">
           <h3>Quick Logistics Tools</h3>
@@ -63,7 +63,7 @@
         </div>
       </div>
 
-      <!-- Support Rep Card -->
+      
       <div class="support-rep-card">
         <div class="rep-avatar">PS</div>
         <div class="rep-info">
@@ -74,9 +74,9 @@
       </div>
     </aside>
 
-    <!-- Main Chat Workspace -->
+    
     <main class="chat-main">
-      <!-- Human Support Desk Top Bar -->
+      
       <header class="chat-header">
         <div class="agent-profile">
           <div class="agent-avatar-wrap">
@@ -102,9 +102,9 @@
         </div>
       </header>
 
-      <!-- Chat Messages Container -->
+      
       <div class="chat-history" id="chatHistory">
-        <!-- Natural Human Welcome Message -->
+    
         <div class="message system-welcome">
           <div class="human-avatar">PS</div>
           <div class="message-content">
@@ -128,7 +128,7 @@
           </div>
         </div>
 
-        <!-- Quick Action Chips -->
+        
         <div class="quick-chips-wrapper">
           <span class="chips-label">Quick Suggestions for Priya:</span>
           <div class="quick-chips">
@@ -142,12 +142,12 @@
         </div>
       </div>
 
-      <!-- Live Order Card Widget Area (Dynamic) -->
+      
       <div class="live-order-container" id="liveOrderContainer" style="display: none;">
-        <!-- Injected via JavaScript when tracking an order -->
+        
       </div>
 
-      <!-- Chat Input Area -->
+    
       <footer class="chat-input-area">
         <form id="chatForm" class="input-form">
           <input 
@@ -172,7 +172,7 @@
     </main>
   </div>
 
-  <!-- Modal: Add / Create New Order -->
+  
   <div class="modal-backdrop" id="addOrderModal" style="display: none;">
     <div class="modal-card">
       <div class="modal-header">
@@ -233,7 +233,7 @@
     </div>
   </div>
 
-  <!-- Modal: Shipping Rate Calculator -->
+  
   <div class="modal-backdrop" id="rateModal" style="display: none;">
     <div class="modal-card">
       <div class="modal-header">
@@ -273,7 +273,7 @@
     </div>
   </div>
 
-  <!-- Modal: Reschedule Delivery -->
+  
   <div class="modal-backdrop" id="rescheduleModal" style="display: none;">
     <div class="modal-card">
       <div class="modal-header">
@@ -285,7 +285,7 @@
           <div class="form-group">
             <label>Select Shipment / Tracking ID</label>
             <select id="rescheduleOrderId">
-              <!-- Populated dynamically -->
+              
             </select>
           </div>
           <div class="form-group">
