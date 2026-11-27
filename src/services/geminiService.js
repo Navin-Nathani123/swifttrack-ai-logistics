@@ -6,14 +6,15 @@ const { SYSTEM_PROMPT } = require('../prompts/systemPrompt');
 const logisticsService = require('./logisticsService');
 
 let aiClient = null;
-const isKeyValid = config.geminiApiKey &&
-  config.geminiApiKey.trim() !== '' &&
-  config.geminiApiKey !== 'your_gemini_api_key_here' &&
-  !config.geminiApiKey.startsWith('AQ.');
+const trimmedKey = (config.geminiApiKey || '').trim();
+const isKeyValid = trimmedKey !== '' && trimmedKey !== 'your_gemini_api_key_here';
 
 if (isKeyValid) {
   try {
-    aiClient = new GoogleGenAI({ apiKey: config.geminiApiKey.trim() });
+    const clientOptions = trimmedKey.startsWith('AQ.')
+      ? { vertexai: true, apiKey: trimmedKey }
+      : { apiKey: trimmedKey };
+    aiClient = new GoogleGenAI(clientOptions);
   } catch (err) {
     console.warn('⚠️ Could not initialize Google GenAI SDK:', err.message);
   }
