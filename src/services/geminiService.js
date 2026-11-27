@@ -28,6 +28,11 @@ function findTrackingIdInHistory(history) {
   return null;
 }
 
+function isOrderFollowUpQuery(text) {
+  if (!text) return false;
+  return /\b(order|shipment|package|parcel|track|tracking|deliver|delivery|driver|rider|courier|executive|phone|contact|call|number|vehicle|reschedule|delay|delayed|postpone|slot|morning|afternoon|evening|tomorrow|date|time|address|location|landmark|safe drop|security|guard|gate|porch|locker|instruction|instructions|note|leave|drop|status|eta|arrive|arrival|otp|cancel|return|refund|exchange|replace|hub|where is it|where is my)\b/i.test(text);
+}
+
 function generateHumanSupportResponse(userMessage, orderContext) {
   const msg = userMessage.toLowerCase();
 
@@ -150,15 +155,14 @@ function generateHumanSupportResponse(userMessage, orderContext) {
   }
 
    
-  return `Hi! I'm **Priya from SwiftTrack Delivery Support**.\n\n` +
-    `I can look up live tracking statuses, put you in touch with your courier driver, reschedule delivery windows, or book new shipments for you.\n\n` +
-    `How can I help you right now? Feel free to share a Tracking ID (like **TRK-98241**) or choose from the quick action buttons below!`;
+  return `I'm **Priya from SwiftTrack Delivery Support**, and I can only help with SwiftTrack shipments, live order tracking, driver details, rescheduling, safe-drop instructions, returns, and shipping rates.\n\n` +
+    `Please share a **Tracking ID** (like **TRK-98241**) or choose from the quick action buttons below so I can assist with your delivery!`;
 }
 
 async function generateChatResponse(userMessage, conversationHistory = []) {
 
   let detectedTrackingId = logisticsService.extractTrackingId(userMessage);
-  if (!detectedTrackingId) {
+  if (!detectedTrackingId && isOrderFollowUpQuery(userMessage)) {
     detectedTrackingId = findTrackingIdInHistory(conversationHistory);
   }
 
