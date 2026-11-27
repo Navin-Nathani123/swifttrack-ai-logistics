@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftTrack AI - 10-Slide Project Presentation Deck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --cyan: #0ea5e9;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: var(--bg); color: var(--text); height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
+    
+    .presentation-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1100px;
+      aspect-ratio: 16 / 9;
+      background: #111827;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 50px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+      position: relative;
+      flex-direction: column;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .slide.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .slide-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(14, 165, 233, 0.15);
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .slide-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .slide-title span {
+      font-size: 0.9rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+
+    .slide-content {
+      flex: 1;
+      display: grid;
+      gap: 20px;
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); grid-template-rows: 1fr 1fr; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .card h3.emerald { color: var(--emerald); }
+    .card h3.amber { color: var(--amber); }
+
+    .card p, .card ul { font-size: 0.88rem; color: #cbd5e1; }
+    .card ul { margin-left: 20px; margin-top: 6px; }
+    .card li { margin-bottom: 6px; }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(0,0,0,0.4);
+      color: var(--cyan);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.82rem;
+    }
+
+    pre code {
+      display: block;
+      padding: 12px;
+      line-height: 1.4;
+      white-space: pre-wrap;
+    }
+
+    
+    .controls {
+      height: 60px;
+      background: #111827;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+
+    .nav-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover {
+      background: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .slide-counter {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="presentation-container">
+
+  
+    <div class="slide active">
+      <div class="slide-badge">Academic Internal Review • Post-Diwali Submission</div>
+      <h1 style="font-size: 2.3rem; font-weight: 800; color: #fff; margin-top: 10px;">SwiftTrack AI</h1>
+      <h2 style="font-size: 1.35rem; color: var(--cyan); margin-bottom: 24px;">E-Commerce Logistics & Last-Mile Delivery Assistant</h2>
+      <p style="font-size: 1rem; color: var(--muted); line-height: 1.6; margin-bottom: 30px;">
+        An autonomous conversational AI system engineered with Node.js and Google Gemini to streamline order tracking, last-mile scheduling, contactless delivery drop instructions, and reverse logistics resolution.
+      </p>
+      <div class="card" style="border-left: 4px solid var(--cyan); margin-top: auto;">
+        <h3 style="margin-bottom: 10px;">Student Information</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.9rem; color: #fff;">
+          <div><strong>Student Name:</strong> [Your Name]</div>
+          <div><strong>Roll Number:</strong> [Your Roll Number]</div>
+          <div><strong>Class & Division:</strong> [Your Class / Div]</div>
+          <div><strong>Subject:</strong> AI Chatbot Application</div>
+        </div>
+      </div>
+    </div>
+
+  
+    <div class="slide">
+      <div class="slide-badge">Slide 2</div>
+      <div class="slide-title">Introduction <span>Overview & Target Audience</span></div>
+      <div class="slide-content grid-2">
+        <div class="card">
+          <h3>Chatbot Overview</h3>
+          <p><strong>SwiftTrack AI</strong> is an intelligent virtual assistant tailored for e-commerce logistics ecosystems.</p>
+          <ul style="margin-top: 12px;">
+            <li>Bridges communication between shoppers, warehouse hubs, and field couriers.</li>
+            <li>Eliminates opaque tracking statuses with granular milestone time-logs.</li>
+            <li>Enables real-time self-service actions without requiring live agent escalation.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="emerald">Intended Users</h3>
+          <ul>
+            <li><strong>Online Shoppers:</strong> Track packages, reschedule delivery times, submit gate drop instructions, and initiate return pickups.</li>
+            <li><strong>Last-Mile Delivery Executives:</strong> Access verified recipient availability, reduce repeated attempts, and eliminate call confusion.</li>
+            <li><strong>E-Commerce Merchants & 3PLs:</strong> Reduce WISMO customer care expenses and accelerate reverse pickup cycles.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  
+    <div class="slide">
+      <div class="slide-badge">Slide 3</div>
+      <div class="slide-title">Problem Statement <span>Industry Pain Points</span></div>
+      <div class="slide-content grid-4">
+        <div class="card">
+          <h3 class="amber">The Last-Mile Cost Burden</h3>
+          <p>Last-mile delivery represents over <strong>53%</strong> of total supply chain shipping costs. Customer unavailability leads to failed delivery attempts and Return to Origin (RTO).</p>
+        </div>
+        <div class="card">
+          <h3 class="amber">WISMO Call Overload</h3>
+          <p>"Where Is My Order?" inquiries represent <strong>60% to 70%</strong> of e-commerce customer support volume, ballooning helpdesk headcount and response delays.</p>
+        </div>
+        <div class="card">
+          <h3 class="amber">Rigid Delivery Windows</h3>
+          <p>Traditional dispatch systems do not let customers modify slot timings or leave safe drop notes in real time, causing missed parcel handovers.</p>
+        </div>
+        <div class="card">
+          <h3 class="amber">Reverse Logistics Friction</h3>
+          <p>Returns and exchanges suffer from manual paperwork, unclear door-to-door QC inspection rules, and delayed refund initiations.</p>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="slide">
+      <div class="slide-badge">Slide 4</div>
+      <div class="slide-title">Objectives & Expected Outcomes <span>Target Goals</span></div>
+      <div class="slide-content grid-2">
+        <div class="card">
+          <h3>Main Objectives</h3>
+          <ul>
+            <li>Develop an autonomous 24/7 logistics assistant resolving queries in real time.</li>
+            <li>Provide dynamic self-service delivery rescheduling across morning, afternoon, and evening windows.</li>
+            <li>Facilitate instant driver communication and safe drop notes (security, locker).</li>
+            <li>Standardize reverse logistics support for returns, doorstep QC, and refunds.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="emerald">Expected Outcomes</h3>
+          <ul>
+            <li><strong>70% Reduction:</strong> Lower WISMO inquiry volume to human support.</li>
+            <li><strong>35% Reduction:</strong> Decrease in failed delivery attempts (RTO).</li>
+            <li><strong>Sub-1.5s Response Time:</strong> Fast, natural language conversational experience.</li>
+            <li><strong>100% Reliability:</strong> Resilient architecture with local fallback engine.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  
+    <div class="slide">
+      <div class="slide-badge">Slide 5</div>
+      <div class="slide-title">Features of the Chatbot <span>Core Functionalities</span></div>
+      <div class="slide-content grid-3">
+        <div class="card">
+          <h3>📦 Live Tracking</h3>
+          <p>Real-time milestone tracking (Order Placed, Sorting Hub, Out for Delivery, Delivered) with carrier details & ETAs.</p>
+        </div>
+        <div class="card">
+          <h3>🛵 Driver Details</h3>
+          <p>Access assigned courier executive name, phone number, EV delivery vehicle number, and customer rating.</p>
+        </div>
+        <div class="card">
+          <h3>📅 Rescheduling</h3>
+          <p>Self-service calendar selection for next-day Morning (9-1 PM), Afternoon (2-6 PM), or Evening (6-9 PM) slots.</p>
+        </div>
+        <div class="card">
+          <h3>🏠 Safe Drop</h3>
+          <p>Register contactless instructions (e.g. Leave with security guard, Parcel Locker #04) directly transmitted to the driver.</p>
+        </div>
+        <div class="card">
+          <h3>🔄 Returns & Refunds</h3>
+          <p>Guidance on return eligibility, doorstep quality inspection, reverse courier pickups, and bank refund timelines.</p>
+        </div>
+        <div class="card">
+          <h3>💰 Shipping Calculator</h3>
+          <p>Calculates dynamic rates for Surface Economy, Air Express Priority, and Same-Day Hyperlocal delivery based on weight and PIN codes.</p>
+        </div>
+      </div>
+    </div>
+
+  
+    <div class="slide">
+      <div class="slide-badge">Slide 6</div>
+      <div class="slide-title">Technology Stack <span>Modular Multi-File System</span></div>
+      <div class="slide-content grid-4">
+        <div class="card">
+          <h3>Frontend Layer</h3>
+          <p><code>public/index.html</code>, <code>style.css</code>, <code>app.js</code></p>
+          <ul>
+            <li>HTML5 Semantic Structure</li>
+            <li>CSS3 Custom Theme & Glassmorphism</li>
+            <li>Vanilla JavaScript (ES6+ Fetch & DOM API)</li>
+            <li>Dynamic Progress Step Renderer</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Backend Layer</h3>
+          <p><code>server.js</code>, <code>src/routes/</code>, <code>src/controllers/</code></p>
+          <ul>
+            <li>Node.js (v24.11 Runtime)</li>
+            <li>Express.js REST Framework</li>
+            <li>CORS & Dotenv Middleware</li>
+            <li>MVC Modular Directory Architecture</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="emerald">AI & Prompt Layer</h3>
+          <p><code>src/services/geminiService.js</code>, <code>systemPrompt.js</code></p>
+          <ul>
+            <li>Google Gemini 3.8 Flash API (@google/genai)</li>
+            <li>Domain-Specific Logistics Grounding</li>
+            <li>Intelligent Local NLP Fallback Engine</li>
+            <li>Regex Tracking ID Parsing</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="emerald">Logistics Data Layer</h3>
+          <p><code>src/services/logisticsService.js</code></p>
+          <ul>
+            <li>In-Memory Multi-Carrier State Machine</li>
+            <li>Real-time Slot Rescheduling Mutators</li>
+            <li>Safe Drop Instruction Registry</li>
+            <li>Algorithmic Shipping Rate Engine</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="slide">
+      <div class="slide-badge">Slide 7</div>
+      <div class="slide-title">System Architecture and Working <span>End-to-End Flow</span></div>
+      <div class="slide-content">
+        <div class="card" style="padding: 16px;">
+          <h3>Architectural Pipeline</h3>
+          <p style="margin-top: 6px;"><code>Client Browser (index.html / app.js)</code> ➔ <code>Express API Server (/api/chat)</code> ➔ <code>Controller & Regex Parser</code> ➔ <code>Logistics State DB Lookup</code> ➔ <code>Gemini 3.8 Prompt Grounding</code> ➔ <code>Markdown Reply & UI Card Generation</code></p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Request Lifecycle</h3>
+            <ul>
+              <li><strong>Step 1:</strong> User types tracking query or clicks sample order card.</li>
+              <li><strong>Step 2:</strong> Controller identifies order code (<code>TRK-XXXXX</code>) and pulls live milestone record.</li>
+              <li><strong>Step 3:</strong> Record is injected into system prompt as verified facts.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="emerald">Dual Output Rendering</h3>
+            <ul>
+              <li><strong>Conversational Response:</strong> Gemini formats clear, polite markdown response in chat stream.</li>
+              <li><strong>Visual Component:</strong> Frontend instantly draws a 4-step interactive order progress bar with driver badge.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="slide">
+      <div class="slide-badge">Slide 8</div>
+      <div class="slide-title">Implementation <span>Key Code Sections</span></div>
+      <div class="slide-content grid-2">
+        <div class="card">
+          <h3>Grounded Prompt Design</h3>
+          <pre><code>const SYSTEM_PROMPT = `
+You are "SwiftTrack AI", an E-Commerce Logistics
+& Last-Mile Delivery Assistant.
+- Inject live order context from DB
+- Show driver contact details & OTP guidance
+- Handle delivery rescheduling requests
+`;</code></pre>
+        </div>
+        <div class="card">
+          <h3>Gemini API & Fallback Integration</h3>
+          <pre><code>const response = await aiClient.models.generateContent({
+  model: 'gemini-3.8-flash',
+  contents: `${SYSTEM_PROMPT}\n` +
+    `ORDER CONTEXT: ${JSON.stringify(order)}\n` +
+    `QUERY: "${userMessage}"`
+});</code></pre>
+        </div>
+      </div>
+    </div>
+
+  
+    <div class="slide">
+      <div class="slide-badge">Slide 9</div>
+      <div class="slide-title">Hosting and Live Application Link <span>Cloud Deployment</span></div>
+      <div class="slide-content grid-2">
+        <div class="card">
+          <h3>Hosting Setup (Render Platform)</h3>
+          <ul>
+            <li><strong>Platform:</strong> Render Cloud Web Service (Free Tier)</li>
+            <li><strong>Git Repo:</strong> Linked GitHub repository for auto-deployment</li>
+            <li><strong>Build Command:</strong> <code>npm install</code></li>
+            <li><strong>Start Command:</strong> <code>node server.js</code></li>
+            <li><strong>Environment Vars:</strong> <code>GEMINI_API_KEY</code>, <code>PORT=3000</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="emerald">Live Application URLs</h3>
+          <p><strong>Clickable Live URL:</strong><br>
+            <a href="https://swifttrack-ai-logistics.onrender.com" target="_blank" style="color: var(--cyan); font-weight: 600;">https://swifttrack-ai-logistics.onrender.com</a>
+          </p>
+          <p style="margin-top: 14px;"><strong>Localhost URL:</strong><br>
+            <code style="font-size: 0.95rem;">http://localhost:3000</code>
+          </p>
+          <div style="margin-top: 16px; background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px; border: 1px dashed var(--border);">
+            <strong style="color: #fff;">Screenshot Placeholder:</strong>
+            <p style="font-size: 0.8rem; margin-top: 4px;">Paste the captured browser screenshot here during slide presentation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    
+    <div class="slide">
+      <div class="slide-badge">Slide 10</div>
+      <div class="slide-title">Testing, Limitations & Future Scope <span>Summary & Roadmap</span></div>
+      <div class="slide-content grid-3">
+        <div class="card">
+          <h3>Testing Results</h3>
+          <ul>
+            <li>Verified tracking for active packages (TRK-98241, TRK-55219).</li>
+            <li>Successful delivery slot reschedule with real-time state mutation.</li>
+            <li>Graceful edge-case handling for unrecognized queries.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="amber">Limitations</h3>
+          <ul>
+            <li>In-memory database resets on server reboot (requires MongoDB).</li>
+            <li>Driver GPS is simulated rather than live IoT satellite telemetry.</li>
+            <li>Manual carrier integration rather than direct webhook ingestion.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3 class="emerald">Future Scope</h3>
+          <ul>
+            <li>Direct integration with Shiprocket, BlueDart, Delhivery APIs.</li>
+            <li>Multichannel WhatsApp Business & Telegram bot endpoints.</li>
+            <li>Live Leaflet / Google Maps real-time vehicle route tracking.</li>
+            <li>Multilingual voice AI support for field delivery executives.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+ 
+  <div class="controls">
+    <button class="nav-btn" id="prevBtn">← Previous Slide</button>
+    <div class="slide-counter" id="slideCounter">Slide 1 of 10</div>
+    <button class="nav-btn" id="nextBtn">Next Slide →</button>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const counter = document.getElementById('slideCounter');
+    let currentIdx = 0;
+
+    function updateSlide(idx) {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      counter.textContent = `Slide ${idx + 1} of ${slides.length}`;
+      prevBtn.disabled = idx === 0;
+      nextBtn.disabled = idx === slides.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentIdx > 0) { currentIdx--; updateSlide(currentIdx); }
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentIdx < slides.length - 1) { currentIdx++; updateSlide(currentIdx); }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+        if (currentIdx < slides.length - 1) { currentIdx++; updateSlide(currentIdx); }
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        if (currentIdx > 0) { currentIdx--; updateSlide(currentIdx); }
+      }
+    });
+
+    updateSlide(0);
+  </script>
+</body>
+</html>

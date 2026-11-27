@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SwiftTrack Support | Live Delivery Operations Desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Left Navigation / Brand Bar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h2>SwiftTrack AI</h2>
+          <span class="brand-sub">Logistics & Last-Mile</span>
+        </div>
+      </div>
+
+      <!-- Quick Active Shipments Panel -->
+      <div class="sidebar-section">
+        <div class="section-header">
+          <h3>Active Shipments</h3>
+          <span class="badge" id="ordersCount">5 Orders</span>
+        </div>
+        
+        <!-- Add New Order Primary Button -->
+        <button class="add-order-btn" id="openAddOrderBtn">
+          <span class="add-icon">+</span>
+          <span>Add / Book New Shipment</span>
+        </button>
+
+        <p class="section-desc">Click any shipment below to chat with Priya:</p>
+        <div class="orders-list" id="ordersList">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </div>
+
+      <!-- Quick Utility Tools -->
+      <div class="sidebar-section">
+        <div class="section-header">
+          <h3>Quick Logistics Tools</h3>
+        </div>
+        <div class="tool-buttons">
+          <button class="tool-btn" id="openRateCalcBtn">
+            <span class="tool-icon">💰</span>
+            <span>Calculate Shipping Rates</span>
+          </button>
+          <button class="tool-btn" id="openRescheduleBtn">
+            <span class="tool-icon">📅</span>
+            <span>Reschedule Delivery Slot</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Support Rep Card -->
+      <div class="support-rep-card">
+        <div class="rep-avatar">PS</div>
+        <div class="rep-info">
+          <strong>Priya Sharma</strong>
+          <span>Senior Delivery Specialist</span>
+          <span class="rep-online-badge">● Online & Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Chat Workspace -->
+    <main class="chat-main">
+      <!-- Human Support Desk Top Bar -->
+      <header class="chat-header">
+        <div class="agent-profile">
+          <div class="agent-avatar-wrap">
+            <div class="agent-avatar-img">PS</div>
+            <div class="agent-online-dot"></div>
+          </div>
+          <div class="agent-details">
+            <div class="agent-name-row">
+              <h2>Priya Sharma</h2>
+              <span class="agent-verified-pill">Verified Support Specialist</span>
+            </div>
+            <p class="agent-meta">SwiftTrack Live Delivery Desk • Active Now • Direct Dispatch Radar</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="clearChatBtn" title="Clear Conversation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            Clear Chat
+          </button>
+        </div>
+      </header>
+
+      <!-- Chat Messages Container -->
+      <div class="chat-history" id="chatHistory">
+        <!-- Natural Human Welcome Message -->
+        <div class="message system-welcome">
+          <div class="human-avatar">PS</div>
+          <div class="message-content">
+            <h3>Hi there! I'm Priya from SwiftTrack Support. 👋</h3>
+            <p>I'm connected directly to our real-time courier dispatch network. Whether you need live updates on your packages, want to connect with your assigned delivery driver, or need to reschedule a time slot before it reaches your door, I'm right here to help you out!</p>
+            
+            <div class="welcome-guide">
+              <div class="guide-card">
+                <strong>📦 Live Radar Tracking</strong>
+                <p>Real-time hub scans, current vehicle proximity, and arrival time windows.</p>
+              </div>
+              <div class="guide-card">
+                <strong>🛵 Driver Handover</strong>
+                <p>Courier driver name, vehicle details, ratings, and contactless safe drop notes.</p>
+              </div>
+              <div class="guide-card">
+                <strong>➕ Custom Shipments</strong>
+                <p>Click "Add New Shipment" on the left to track any new order in real time!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Action Chips -->
+        <div class="quick-chips-wrapper">
+          <span class="chips-label">Quick Suggestions for Priya:</span>
+          <div class="quick-chips">
+            <button class="chip" data-query="Where is my order TRK-98241?">📦 Track TRK-98241 (Sony Headphones)</button>
+            <button class="chip" data-query="Who is my delivery driver for TRK-98241 and how can I contact them?">🛵 Contact Rajesh (Driver)</button>
+            <button class="chip" data-query="Can I reschedule delivery for TRK-55219 to tomorrow evening?">📅 Reschedule Nike Shoes</button>
+            <button class="chip" data-query="Update delivery instruction for TRK-98241 to leave parcel with security guard">🏠 Leave with Security Guard</button>
+            <button class="chip" data-query="Add a new shipment for iPhone 15 Pro delivery to Mumbai">➕ Book New Order</button>
+            <button class="chip" data-query="What is the return and refund policy for delivered orders?">🔄 How Do Returns Work?</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Order Card Widget Area (Dynamic) -->
+      <div class="live-order-container" id="liveOrderContainer" style="display: none;">
+        <!-- Injected via JavaScript when tracking an order -->
+      </div>
+
+      <!-- Chat Input Area -->
+      <footer class="chat-input-area">
+        <form id="chatForm" class="input-form">
+          <input 
+            type="text" 
+            id="userInput" 
+            placeholder="Type your message to Priya... (e.g. 'Where is my order TRK-98241?' or 'Add new order for MacBook to Delhi')" 
+            autocomplete="off" 
+            required 
+          />
+          <button type="submit" id="sendBtn" class="send-btn" title="Send message">
+            <span>Send</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+        <div class="input-hints">
+          <span>💡 <strong>Tip:</strong> Priya remembers your order during the conversation! You can also click <strong>"+ Add New Shipment"</strong> on the left to add your own orders!</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal: Add / Create New Order -->
+  <div class="modal-backdrop" id="addOrderModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>➕ Add & Manifest New Shipment</h3>
+        <button class="modal-close" id="closeAddOrderModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="addOrderForm">
+          <div class="form-group">
+            <label>Item / Product Name *</label>
+            <input type="text" id="newOrderItem" placeholder="e.g. Apple MacBook Air M2 13-inch" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Courier / Carrier</label>
+              <select id="newOrderCarrier">
+                <option value="BlueDart Air Express">BlueDart Air Express</option>
+                <option value="Delhivery Surface Logistics">Delhivery Surface</option>
+                <option value="FedEx Express Cargo">FedEx Express</option>
+                <option value="Shadowfax Hyperlocal">Shadowfax Fleet</option>
+                <option value="Amazon Logistics 3PL">Amazon Logistics 3PL</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Current Status</label>
+              <select id="newOrderStatus">
+                <option value="Out for Delivery">Out for Delivery</option>
+                <option value="In Transit - On Schedule" selected>In Transit - On Schedule</option>
+                <option value="Processing at Fulfillment Hub">Processing at Hub</option>
+                <option value="Rescheduled upon Customer Request">Rescheduled</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Destination City / Address *</label>
+              <input type="text" id="newOrderDest" placeholder="e.g. Bandra West, Mumbai - 400050" required />
+            </div>
+            <div class="form-group">
+              <label>Estimated Delivery (ETA)</label>
+              <input type="text" id="newOrderEta" placeholder="e.g. Tomorrow by 3:00 PM" value="Tomorrow by 3:00 PM" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Assigned Delivery Driver (Optional)</label>
+              <input type="text" id="newOrderDriver" placeholder="e.g. Rohan Sharma" />
+            </div>
+            <div class="form-group">
+              <label>Driver Phone (Optional)</label>
+              <input type="text" id="newOrderPhone" placeholder="e.g. +91 98200-55441" />
+            </div>
+          </div>
+          <button type="submit" class="primary-btn">Create & Save Shipment</button>
+        </form>
+        <div id="addOrderResult" class="rate-result" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Shipping Rate Calculator -->
+  <div class="modal-backdrop" id="rateModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Shipping Rate & Delivery Calculator</h3>
+        <button class="modal-close" id="closeRateModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="rateForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Origin PIN Code</label>
+              <input type="text" id="originPin" value="560001" required />
+            </div>
+            <div class="form-group">
+              <label>Destination PIN Code</label>
+              <input type="text" id="destPin" value="110001" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Package Weight (kg)</label>
+              <input type="number" id="weightKg" value="1.5" step="0.1" min="0.1" required />
+            </div>
+            <div class="form-group">
+              <label>Delivery Speed</label>
+              <select id="deliverySpeed">
+                <option value="express">Air Express Priority (1-2 Days)</option>
+                <option value="standard">Economy Surface (3-5 Days)</option>
+                <option value="sameday">Hyperlocal Same-Day (Intracity)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="primary-btn">Calculate Shipping Quote</button>
+        </form>
+        <div id="rateResult" class="rate-result" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Reschedule Delivery -->
+  <div class="modal-backdrop" id="rescheduleModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Reschedule Delivery Slot</h3>
+        <button class="modal-close" id="closeRescheduleModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="rescheduleForm">
+          <div class="form-group">
+            <label>Select Shipment / Tracking ID</label>
+            <select id="rescheduleOrderId">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Preferred Delivery Date</label>
+            <input type="date" id="rescheduleDate" required />
+          </div>
+          <div class="form-group">
+            <label>Preferred Time Slot</label>
+            <select id="rescheduleSlot">
+              <option value="Morning (9 AM - 1 PM)">Morning Slot (09:00 AM – 01:00 PM)</option>
+              <option value="Afternoon (2 PM - 6 PM)">Afternoon Slot (02:00 PM – 06:00 PM)</option>
+              <option value="Evening (6 PM - 9 PM)">Evening Slot (06:00 PM – 09:00 PM)</option>
+            </select>
+          </div>
+          <button type="submit" class="primary-btn">Confirm Rescheduled Slot</button>
+        </form>
+        <div id="rescheduleResult" class="rate-result" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

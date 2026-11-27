@@ -1,0 +1,28 @@
+{
+  "name": "ecommerce-logistics-ai-assistant",
+  "version": "1.0.0",
+  "description": "E-Commerce Logistics & Last-Mile Delivery AI Assistant Chatbot Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "presentation": "node presentation/generate_presentation.js"
+  },
+  "keywords": [
+    "ai-chatbot",
+    "logistics",
+    "last-mile-delivery",
+    "ecommerce",
+    "gemini-api",
+    "express"
+  ],
+  "author": "Student Project",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^3.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "pptxgenjs": "^4.0.1"
+  }
+}
