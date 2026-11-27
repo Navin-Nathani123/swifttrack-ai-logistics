@@ -11,10 +11,7 @@ const isKeyValid = trimmedKey !== '' && trimmedKey !== 'your_gemini_api_key_here
 
 if (isKeyValid) {
   try {
-    const clientOptions = trimmedKey.startsWith('AQ.')
-      ? { vertexai: true, apiKey: trimmedKey }
-      : { apiKey: trimmedKey };
-    aiClient = new GoogleGenAI(clientOptions);
+    aiClient = new GoogleGenAI({ apiKey: trimmedKey });
   } catch (err) {
     console.warn('⚠️ Could not initialize Google GenAI SDK:', err.message);
   }
@@ -140,7 +137,7 @@ function generateHumanSupportResponse(userMessage, orderContext) {
   }
 
  
-  if (msg.includes('hello') || msg.includes('hi') || msg.includes('hey') || msg.includes('morning') || msg.includes('afternoon') || msg.includes('good')) {
+  if (/\b(hello|hi|hey|morning|afternoon|good morning|good afternoon|good evening)\b/i.test(msg)) {
     return `👋 **Hi there! I'm Priya from SwiftTrack Delivery Operations.**\n\n` +
       `I'm right here to take care of all your shipment and delivery needs today. I can help you with:\n\n` +
       `• 📦 **Live Package Tracking** with real-time hub milestones\n` +
